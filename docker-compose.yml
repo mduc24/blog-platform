@@ -31,11 +31,11 @@ services:
     networks:
       - blog-network
 
-  app:
+  api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: app
+    container_name: api
     restart: unless-stopped
     working_dir: /var/www
     volumes:
@@ -58,7 +58,7 @@ services:
     networks:
       - blog-network
     depends_on:
-      - app
+      - api
 
   adminer:
     image: adminer:latest
@@ -72,6 +72,19 @@ services:
       - blog-network
     depends_on:
       - postgres
+
+  web:
+    image: node:20-alpine
+    container_name: web
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    networks:
+      - blog-network
+    command: sh -c "npm install && npm run dev -- --host"
 
 volumes:
   postgres-data:

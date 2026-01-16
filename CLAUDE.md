@@ -25,7 +25,13 @@ php artisan test               # Run all tests
 
 ### Code Quality
 ```bash
-./vendor/bin/pint              # Run Laravel Pint code style fixer
+docker-compose exec -T api ./vendor/bin/pint <file>   # Format specific PHP file
+docker-compose exec -T api ./vendor/bin/pint          # Format all PHP files
+```
+
+**Important:** After creating or editing any PHP file, always run pint to format it:
+```bash
+docker-compose exec -T api ./vendor/bin/pint path/to/file.php
 ```
 
 ### Database
