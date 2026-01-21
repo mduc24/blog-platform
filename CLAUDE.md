@@ -76,3 +76,39 @@ npm run dev                    # Development with HMR
 ## Authentication
 
 Uses Laravel Sanctum for API token authentication. User model at `app/Models/User.php` includes `HasApiTokens` trait.
+
+## Frontend (Vue 3)
+
+**Vue Component Structure Order:**
+
+When creating or editing `.vue` files, always use this order:
+1. `<template>` - Component HTML structure (first)
+2. `<style>` - Component CSS styling (second, if needed)
+3. `<script setup lang="ts">` - Component logic (last)
+
+Example:
+```vue
+<template>
+  <!-- Template content -->
+</template>
+
+<script setup lang="ts">
+// Component logic
+</script>
+```
+
+**Styling Conventions:**
+- Use Tailwind CSS for 95% of styling via utility classes.
+- Avoid writing custom CSS in `<style>` blocks unless absolutely necessary (e.g., complex animations).
+- Use `frontend/src/components/base/` to encapsulate repetitive Tailwind classes (e.g., BaseButton handles all button variants).
+- Most components should NOT have a `<style>` block - rely on Tailwind utilities in the template.
+
+**Frontend Structure:**
+- `frontend/src/components/base/` - Base reusable components (BaseButton, BaseInput, etc.)
+- `frontend/src/components/form/` - Form-specific components
+- `frontend/src/views/` - Page components
+- `frontend/src/layouts/` - Layout components
+- `frontend/src/router/` - Vue Router configuration
+- `frontend/src/stores/` - Pinia state management
+- `frontend/src/services/` - API services (Axios)
+- `frontend/src/types/` - TypeScript type definitions

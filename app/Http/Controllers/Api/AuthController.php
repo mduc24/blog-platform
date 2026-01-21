@@ -28,7 +28,11 @@ class AuthController extends Controller
 
         $result = $this->authService->register($validated);
 
-        return response()->json($result, 201);
+        return response()->json([
+            'success' => true,
+            'message' => 'User registered successfully',
+            'data' => $result,
+        ], 201);
     }
 
     /**
@@ -43,7 +47,11 @@ class AuthController extends Controller
 
         $result = $this->authService->login($validated);
 
-        return response()->json($result, 200);
+        return response()->json([
+            'success' => true,
+            'message' => 'Login successful',
+            'data' => $result,
+        ], 200);
     }
 
     /**
@@ -54,7 +62,8 @@ class AuthController extends Controller
         $this->authService->logout($request->user());
 
         return response()->json([
-            'message' => 'Logged out successfully'
+            'success' => true,
+            'message' => 'Logged out successfully',
         ], 200);
     }
 }
